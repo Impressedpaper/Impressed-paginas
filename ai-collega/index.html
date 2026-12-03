@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Je eigen AI-collega | Impressed Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Oooh+Baby&display=swap" rel="stylesheet">
+<style>
+  :root,:host,.cc-scope{
+    --wit:#FFFFFF;
+    --gebroken:#FAF7F2;
+    --creme:#F5F3F0;
+    --taupe:#B8A796;
+    --bruin:#54423A;
+    --klei:#9A6450;
+    --klei-donker:#83533F;
+    --zachte-klei:#D9B8A8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;font-weight:400;color:var(--bruin);background:var(--wit);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Cormorant',serif;font-weight:500;line-height:1.15;color:var(--bruin)}
+  h1{font-size:clamp(2.6rem,5.5vw,4.2rem)}
+  h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.4rem}
+  h3{font-size:1.6rem;margin-bottom:.5rem}
+  p{margin-bottom:1.1rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .smal{max-width:720px;margin:0 auto}
+  section{padding:110px 0}
+  .bg-wit{background:var(--wit)}
+  .bg-gebroken{background:var(--gebroken)}
+  .bg-creme{background:var(--creme)}
+  .bg-bruin{background:var(--bruin);color:var(--gebroken)}
+  .bg-bruin h2,.bg-bruin h3{color:var(--gebroken)}
+  .hand{font-family:'Oooh Baby',cursive;font-size:1.7rem;color:var(--klei);line-height:1.3}
+  .btn{display:inline-block;background:var(--klei);color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-weight:500;font-size:16px;padding:16px 32px;border:none;border-radius:0;transition:background .25s ease}
+  .btn:hover{background:var(--klei-donker)}
+  .btn-licht{background:var(--gebroken);color:var(--bruin)}
+  .btn-licht:hover{background:var(--creme)}
+  .onder-knop{font-size:14px;margin-top:14px;opacity:.8}
+  .cta-rij{margin-top:2.4rem}
+  .lijn{width:60px;height:1px;background:var(--taupe);margin:2.2rem 0}
+  .foto{background:var(--creme);border:1px solid #E6DED5;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--taupe);font-size:14px;padding:24px;position:relative;overflow:hidden}
+  .foto::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(184,167,150,.07) 14px 15px)}
+  .foto span{position:relative;z-index:1;max-width:260px}
+
+  /* hero */
+  .hero{padding:90px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .hero .sub{font-size:1.15rem;margin:1.6rem 0 0;max-width:520px}
+  .prijs-hero{margin-top:1.6rem;font-size:15px}
+  .prijs-hero s{opacity:.6;margin-right:6px}
+  .prijs-hero strong{font-family:'Cormorant',serif;font-size:1.9rem;font-weight:600;color:var(--klei);margin-right:6px}
+  .hero .foto{aspect-ratio:4/5}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px;padding-top:40px;border-top:1px solid #E6DED5}
+  .stat strong{display:block;font-family:'Cormorant',serif;font-size:2.6rem;font-weight:500;color:var(--klei);line-height:1}
+  .stat span{font-size:14px}
+
+  /* taken */
+  .taken{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:3rem}
+  .taak{background:var(--wit);padding:36px;border:1px solid #EAE3DA;display:flex;flex-direction:column}
+  .taak .rij{display:grid;grid-template-columns:72px 1fr;gap:10px;margin-bottom:.7rem;font-size:15.5px}
+  .taak .label{font-weight:600;color:var(--taupe)}
+  .taak .label.nu{color:var(--klei)}
+  .taak em{font-family:'Cormorant',serif;font-size:1.25rem;font-style:italic;margin-top:auto;padding-top:.8rem;border-top:1px solid #EFE9E2}
+
+  /* herkenning */
+  .quote{font-family:'Cormorant',serif;font-style:italic;font-size:1.9rem;line-height:1.35;border-left:2px solid var(--klei);padding-left:28px;margin:2.6rem 0 0}
+  .quote small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:14px;margin-top:.8rem;opacity:.75}
+
+  /* founder */
+  .founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .founder-grid .foto{aspect-ratio:3/4;position:sticky;top:40px}
+
+  /* aanbod */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:3rem}
+  .skill{background:var(--gebroken);padding:38px;border-top:2px solid var(--klei)}
+  .skill p{font-size:15.5px;margin-bottom:0}
+  .skill .naam{font-family:'Oooh Baby',cursive;color:var(--klei);font-size:1.4rem;display:block;margin-bottom:.2rem}
+  .extra{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+  .extra div{border:1px solid #EAE3DA;padding:32px}
+  .extra p{font-size:15.5px;margin-bottom:0}
+
+  /* tabel */
+  .tabel-wrap{overflow-x:auto;margin-top:2.6rem}
+  table{width:100%;border-collapse:collapse;min-width:720px;font-size:15px;background:var(--wit)}
+  th,td{padding:18px 20px;text-align:left;vertical-align:top;border-bottom:1px solid #EAE3DA}
+  th{font-family:'Cormorant',serif;font-size:1.3rem;font-weight:600}
+  th.met,td.met{background:#F7EFEA}
+  td:first-child{font-weight:600}
+  .voetnoot{font-size:14px;margin-top:1.2rem;opacity:.8}
+
+  /* voor wie */
+  .wie-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:2.6rem}
+  .wie-grid h3{margin-bottom:1.2rem}
+  .wie-grid p{padding:14px 0;border-bottom:1px solid #EAE3DA;margin:0;font-size:16px}
+  .wie-niet p{opacity:.85}
+
+  /* prijs */
+  .stapel{margin-top:2.4rem;border-top:1px solid rgba(250,247,242,.25)}
+  .stapel div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid rgba(250,247,242,.25);font-size:16px}
+  .stapel div span:last-child{white-space:nowrap;opacity:.85}
+  .stapel .totaal{font-weight:600}
+  .prijsblok{margin-top:3rem;text-align:center}
+  .prijsblok .oud{text-decoration:line-through;opacity:.6;font-size:1.1rem}
+  .prijsblok .nieuw{font-family:'Cormorant',serif;font-size:4.4rem;font-weight:500;line-height:1;margin:.4rem 0 .6rem;color:var(--gebroken)}
+  .prijsblok .tot{font-size:15px;margin-bottom:2rem}
+
+  /* faq */
+  details{border-bottom:1px solid #E2D9CF;padding:22px 0}
+  summary{cursor:pointer;list-style:none;font-family:'Cormorant',serif;font-size:1.45rem;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Inter',sans-serif;font-weight:300;color:var(--klei);font-size:1.4rem;line-height:1.2}
+  details[open] summary::after{content:"\2013"}
+  details p{margin-top:1rem;font-size:16px}
+  details a{color:var(--klei)}
+
+  /* slot */
+  .slot{text-align:center}
+  .slot .smal p{font-size:1.1rem}
+
+  footer{padding:40px 0;text-align:center;font-size:14px;background:var(--wit);border-top:1px solid #EFE9E2}
+  .logo{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:600;letter-spacing:.02em}
+
+  @media(max-width:860px){
+    section{padding:80px 0}
+    .hero-grid,.founder-grid,.taken,.skills,.extra,.wie-grid{grid-template-columns:1fr}
+    .hero-grid{gap:44px}
+    .stats{grid-template-columns:1fr 1fr;row-gap:32px}
+    .founder-grid .foto{position:static;max-width:420px}
+    .taak,.skill{padding:28px}
+  }
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .foto-breed{aspect-ratio:21/8;margin-top:3rem;padding:0}
+  .groep{margin-top:3.4rem}
+  .groep-titel{font-size:2rem;padding-bottom:.6rem;border-bottom:1px solid #EAE3DA}
+  .groep .skills{margin-top:1.6rem;grid-template-columns:1fr 1fr}
+  @media(max-width:860px){.foto-breed{aspect-ratio:4/3}.groep .skills{grid-template-columns:1fr}}
+  .btn:hover{background:var(--bruin)}
+  .btn-licht:hover{background:var(--klei);color:#fff}
+  .btn{transition:background .25s ease,color .25s ease,transform .25s ease}
+  .btn:hover{transform:translateY(-2px)}
+  details a:hover{color:var(--bruin)}
+  .review{text-align:center}
+  .review blockquote{font-family:'Cormorant',serif;font-style:italic;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.35;margin:1rem 0 1.2rem}
+  .review .wie{font-size:14px;opacity:.8;margin-bottom:2rem}
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .hero .foto{aspect-ratio:1456/829}
+  .founder-grid .foto{aspect-ratio:793/1400}
+  .foto-postits{aspect-ratio:500/598;max-width:440px;margin:3rem auto 0;padding:0}
+  .foto-postits img{object-position:top}
+  .btn-prijs{background:var(--klei);color:#fff}
+  .btn-prijs:hover{background:var(--creme);color:var(--bruin)}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .foto-postits{aspect-ratio:16/10;max-width:none;margin:3rem 0 0}
+  .foto-postits img{object-position:50% 5%}
+  /* bescherming tegen de WordPress-thema stijl */
+  .aic{font-family:'Inter',sans-serif !important;color:var(--bruin) !important;font-size:17px;line-height:1.7}
+  .aic h1,.aic h2,.aic h3{font-family:'Cormorant',serif !important;font-weight:500 !important;text-transform:none !important;letter-spacing:normal !important;color:var(--bruin) !important;line-height:1.15 !important;margin-top:0 !important}
+  .aic h1{font-size:clamp(2.6rem,4.6vw,3.8rem) !important}
+  .aic h2{font-size:clamp(2rem,4vw,3rem) !important;margin-bottom:1.4rem !important}
+  .aic h3{font-size:1.6rem !important;margin-bottom:.5rem !important}
+  .aic .groep-titel{font-size:2rem !important}
+  .aic .bg-bruin h2,.aic .bg-bruin h3{color:var(--gebroken) !important}
+  .aic p,.aic td,.aic th,.aic summary,.aic details p{font-family:inherit;text-transform:none;letter-spacing:normal}
+  .aic summary{font-family:'Cormorant',serif !important}
+  .aic a.btn,.aic a.btn:visited{color:#fff !important;text-decoration:none !important;font-family:'Inter',sans-serif !important;font-size:16px !important;font-weight:500 !important;text-transform:none !important;letter-spacing:normal !important;line-height:1.4 !important;border:none !important;border-radius:0 !important;box-shadow:none !important}
+  .aic a.btn:hover{background:var(--bruin) !important;color:#fff !important}
+  .aic a.btn-prijs{background:var(--klei) !important}
+  .aic a.btn-prijs:hover{background:var(--creme) !important;color:var(--bruin) !important}
+  .aic .hero-grid{grid-template-columns:.95fr 1.05fr;gap:56px}
+  .aic .hero .foto{aspect-ratio:4/3.4;padding:0}
+  .aic .hero .foto img{object-position:78% 50%}
+  @media(max-width:860px){.aic .hero-grid{grid-template-columns:1fr}}
+  .aic .quote,.aic .review blockquote,.aic .taak em,.aic .stat strong,.aic .prijsblok .nieuw,.aic .prijs-hero strong{font-family:'Cormorant',serif !important;letter-spacing:normal !important}
+  .aic .quote,.aic .review blockquote,.aic .taak em{font-style:italic !important;font-weight:400 !important}
+  .aic .quote{font-size:1.9rem !important;line-height:1.35 !important}
+  .aic .quote small,.aic .review .wie{font-family:'Inter',sans-serif !important;font-style:normal !important}
+  .aic .hand,.aic .skill .naam{font-family:'Oooh Baby',cursive !important}
+  .cc-scope{background:var(--wit);-webkit-font-smoothing:antialiased}
+  .cc-scope *{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="cc-scope aic">
+
+<!-- HERO -->
+<section class="hero bg-wit" id="start">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Een AI-collega die je business kent, in 10 skills</h1>
+        <p class="sub">Voor ondernemers die zelf hun marketing doen. Je bouwt een Claude die je aanbod, je klant en je stem al kent, en die je salespagina's, posts, mails en strategie mee uitwerkt. Zonder dat je jezelf elke keer opnieuw moet uitleggen.</p>
+        <p class="prijs-hero"><s>39 euro</s><strong>17 euro</strong>pre-order tot en met 27 december</p>
+        <div class="cta-rij" style="margin-top:1.4rem">
+          <a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ja, ik wil mijn AI-collega voor 17 euro</a>
+        </div>
+      </div>
+      <div class="foto"><img src="media/foto-1.jpg" alt="Saloua van bovenaf op een witte ronde zetel, aan het werk op haar laptop"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>skills om te uploaden</span></div>
+      <div class="stat"><strong>1</strong><span>project per merk of aanbod</span></div>
+      <div class="stat"><strong>0</strong><span>keer jezelf opnieuw uitleggen</span></div>
+      <div class="stat"><strong>28</strong><span>december krijg je toegang</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WAT DIT CONCREET DOET -->
+<section class="bg-gebroken" id="wat">
+  <div class="wrap">
+    <div class="smal" style="margin:0">
+      <h2>Wat je AI-collega concreet van je overneemt</h2>
+      <p>Je hoeft geen copywriter of strateeg in te huren om je marketing te laten draaien. Maar alles zelf doen, van een leeg scherm, kost je avonden. Dit is wat er verandert.</p>
+    </div>
+    <div class="taken">
+      <div class="taak">
+        <h3>Een salespagina of webpagina</h3>
+        <div class="rij"><span class="label">Vroeger</span><span>Een copywriter aan 55 à 65 euro per uur, voor een pagina al snel een volle dag werk. Of zelf een week lang schrappen en herbeginnen.</span></div>
+        <div class="rij"><span class="label nu">Nu</span><span>Je skill kent je aanbod, je klant en de structuur die voor jou werkt. Je hebt een eerste volledige versie in een namiddag.</span></div>
+        <em>Jij schaaft, je begint niet meer van nul.</em>
+      </div>
+      <div class="taak">
+        <h3>Een maand content</h3>
+        <div class="rij"><span class="label">Vroeger</span><span>Een maandpakket content kost 800 à 1.500 euro. Of elke ochtend opnieuw bedenken wat je vandaag gaat posten.</span></div>
+        <div class="rij"><span class="label nu">Nu</span><span>Carrouselteksten en captions in jouw structuur en jouw woorden, zodat je in één ochtend de posts van een hele week klaar hebt.</span></div>
+        <em>Posten zonder dat je hoofd er de hele dag mee bezig is.</em>
+      </div>
+      <div class="taak">
+        <h3>Een nieuwsbrief of klantmail</h3>
+        <div class="rij"><span class="label">Vroeger</span><span>1 à 2 uur copywriter per mail, dus 55 à 130 euro. Of een mail die al drie weken als concept in je mailprogramma staat.</span></div>
+        <div class="rij"><span class="label nu">Nu</span><span>Een mail die klinkt als jij, met jouw aanhef en jouw afsluiter, in een paar minuten klaar om na te lezen.</span></div>
+        <em>Je lijst hoort weer van je.</em>
+      </div>
+      <div class="taak">
+        <h3>Je aanbod en strategie</h3>
+        <div class="rij"><span class="label">Vroeger</span><span>Een strategiecall van 90 minuten, bij mij 127 euro. Of maandenlang twijfelen over je prijs en wat je eerst aanpakt.</span></div>
+        <div class="rij"><span class="label nu">Nu</span><span>Een sparringpartner die je aanbod, je prijzen en je klant kent, en die je eerlijk zegt wanneer iets niet klopt. Wanneer jij hem nodig hebt.</span></div>
+        <em>Beslissen gaat sneller als iemand meedenkt.</em>
+      </div>
+    </div>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ik wil die tijd terug</a></div>
+  </div>
+</section>
+
+<!-- HERKENNING -->
+<section class="bg-wit" id="herkenning">
+  <div class="wrap smal">
+    <h2>Je gebruikt AI al, maar het voelt nog niet als hulp</h2>
+    <p>Het is dinsdagavond, 21u40. Je opent Claude om snel een mail naar je lijst te schrijven. Je plakt voor de zoveelste keer je "over mij"-tekst erin, legt nog eens uit wat je verkoopt en voor wie, en vraagt of het wat warmer mag. Wat terugkomt is netjes. Maar het klinkt niet als jij. Dus herschrijf je de helft, en om 22u30 staat de mail nog altijd niet klaar.</p>
+    <p>Daaronder zit iets wat meer weegt dan die ene avond. Je doet je marketing zelf, naast al de rest, en je hebt het gevoel dat je er veel te veel tijd in steekt voor wat het oplevert. Je post wel, maar er komen te weinig klanten uit. AI zou dat moeten oplossen, en toch voelt het soms als nog een extra taak op je lijst.</p>
+    <p>En als er niets verandert, blijft het zo. Dan schuift je nieuwsbrief weer een maand op, blijft die salespagina op "bijna af" staan, en ben je volgend jaar rond deze tijd nog altijd aan het zoeken wat werkt, terwijl je slimmer wilde werken en niet harder.</p>
+    <p class="quote">"Ik steek zoveel tijd in content en weet nog altijd niet wat werkt."<small>Een van de ondernemers in mijn workshops</small></p>
+    <div class="foto foto-postits"><img src="media/foto-2.jpg" alt="Saloua van achter, aan het werk tegen een muur vol post-its"></div>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Dit wil ik anders</a></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="bg-creme" id="saloua">
+  <div class="wrap">
+    <div class="founder-grid">
+      <div class="foto"><img src="media/foto-3.jpg" alt="Saloua van achter, hangt een blad met IMPRESSED tegen de muur"></div>
+      <div>
+        <h2>Ik zat daar zelf ook</h2>
+        <p>Ik ben Saloua. Ik run twee merken, Impressed Growth en Impressed Paper, en ik doe dat alleen. Alle marketing van beide merken komt van mij: de posts, de mails, de webpagina's, de workshops.</p>
+        <p>Toen ik AI begon te gebruiken, dacht ik dat ik daarmee tijd zou winnen. Maar elke chat begon hetzelfde. Wie ik ben, wat ik verkoop, voor wie, welke woorden ik nooit gebruik, en nee, geen "Hoi" in mijn mails. Ik verloor meer tijd aan uitleggen en herschrijven dan aan het eigenlijke werk. Mijn teksten klonken correct, maar niet als mij.</p>
+        <p>Op een bepaald moment ben ik gestopt met elke keer opnieuw te briefen. Ik heb Claude ingesteld zodat hij mijn bedrijf kent, en daarna heb ik skills gebouwd voor wat ik elke week doe. Voor mijn carrousels en captions, mijn nieuwsbrief, mijn salespagina's, en om te sparren over mijn aanbod. Deze pagina heb ik ook zo gemaakt.</p>
+        <p>Nu open ik Claude en begin ik meteen aan het werk. Daarom bestaat deze cursus. Niet als product dat ik per se wilde verkopen, maar als systeem dat ik voor mezelf nodig had, en dat ik nu in stappen deel.</p>
+        <p class="hand">Liefs, Saloua</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AANBOD -->
+<section class="bg-wit" id="aanbod">
+  <div class="wrap">
+    <div class="smal" style="margin:0">
+      <h2>Wat je krijgt</h2>
+      <p>Een korte online cursus waarin je stap voor stap je eigen AI-collega bouwt. Je uploadt 10 skills die ik gemaakt heb, verdeeld over 4 domeinen: content, mails, website en strategie. Je vult ze aan met jouw bedrijf, en je leert ze in projects gebruiken. Je werkt in je eigen tempo, er is geen live traject.</p>
+    </div>
+    <div class="foto foto-breed"><img src="media/foto-4.jpg" alt="Hand met pen boven een uitgeprinte analyse"></div>
+    <div class="groep"><h3 class="groep-titel">Content</h3><div class="skills"><div class="skill"><span class="naam">skill 1</span><h3>Carrousels</h3><p>Slidetekst in jouw opbouw en jouw woorden, van eerste slide tot oproep in je caption.</p></div><div class="skill"><span class="naam">skill 2</span><h3>Captions</h3><p>Captions die klinken zoals jij praat, telkens in 2 varianten zodat je kiest in plaats van schrijft.</p></div><div class="skill"><span class="naam">skill 3</span><h3>Reels &amp; stories</h3><p>Korte scripts en tekst op beeld voor reels en stories, zonder elke keer opnieuw te zoeken.</p></div><div class="skill"><span class="naam">skill 4</span><h3>Contentideeën &amp; planning</h3><p>Ideeën uit je eigen werkweek, en een planning zodat je een maand vooruit kan werken.</p></div></div></div>
+<div class="groep"><h3 class="groep-titel">Mails</h3><div class="skills"><div class="skill"><span class="naam">skill 5</span><h3>Nieuwsbrief</h3><p>Een nieuwsbrief in jouw toon met een duidelijke rode draad, zodat je lijst weer regelmatig iets van je hoort.</p></div><div class="skill"><span class="naam">skill 6</span><h3>Klantmails &amp; offertes</h3><p>Antwoorden, offertes en opvolgmails met jouw aanhef en afsluiter, in een paar minuten klaar om na te lezen.</p></div><div class="skill"><span class="naam">skill 7</span><h3>Welkomstmails</h3><p>De mails die je nieuwe inschrijvers krijgen na je weggever, zodat ze je leren kennen en weten wat je aanbiedt.</p></div></div></div>
+<div class="groep"><h3 class="groep-titel">Website</h3><div class="skills"><div class="skill"><span class="naam">skill 8</span><h3>Salespagina</h3><p>Een eerste volledige versie van je salespagina, opgebouwd volgens een structuur die verkoopt, in een namiddag.</p></div><div class="skill"><span class="naam">skill 9</span><h3>Webpagina's</h3><p>Je homepage, over mij en contactpagina in jouw stem en huisstijl, zonder van een leeg scherm te beginnen.</p></div></div></div>
+<div class="groep"><h3 class="groep-titel">Strategie</h3><div class="skills"><div class="skill"><span class="naam">skill 10</span><h3>Aanbod &amp; prijzen</h3><p>Een sparringpartner voor je prijzen, je aanbod en wat je eerst aanpakt, die eerlijk zegt wanneer iets niet klopt.</p></div></div></div>
+    <div class="extra">
+      <div>
+        <h3>Zo werk je met projects</h3>
+        <p>Je leert per merk of aanbod een project opzetten, zodat Claude meteen weet over welk deel van je bedrijf je het hebt.</p>
+      </div>
+      <div>
+        <h3>Zo maak je je eigen skill</h3>
+        <p>Doe je iets elke week opnieuw? Dan leer je daar zelf een skill voor maken, zodat je AI-collega mee groeit met je bedrijf.</p>
+      </div>
+    </div>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ja, ik wil dit voor 17 euro</a></div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="bg-creme review" id="review">
+  <div class="wrap smal">
+    <h2>Het begint bij 1 keer instellen</h2>
+    <blockquote>"Ik heb nieuwe functies leren kennen en het feit dat we zoveel tijd kunnen winnen door de identiteit van een product of bedrijf 1x in te geven, zonder elke keer kei veel beschrijvingen te geven, is mega handig."</blockquote>
+    <p class="wie">Hanae, diëtiste, deelnemer Create &amp; Connect</p>
+    <p>Dat is wat je doet met de gratis weggever. Je AI-collega gaat een stap verder: niet alleen weet Claude wie je bent, hij weet ook hoe jij je posts, mails en pagina's maakt.</p>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ik wil die stap verder</a></div>
+  </div>
+</section>
+
+<!-- VERGELIJKING -->
+<section class="bg-gebroken" id="vergelijking">
+  <div class="wrap">
+    <h2>Drie manieren om je marketing te doen</h2>
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr><th>Taak</th><th>Uitbesteden</th><th>Zelf, zonder AI-collega</th><th class="met">Met je AI-collega</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Salespagina</td><td>55 à 65 euro per uur, al snel een volle dag</td><td>Een week schrijven en herschrijven, vaak blijft hij liggen</td><td class="met">Eerste versie in een namiddag</td></tr>
+          <tr><td>Maand content</td><td>800 à 1.500 euro per maand</td><td>Elke dag zoeken wat je gaat posten</td><td class="met">Posts van een week in één ochtend</td></tr>
+          <tr><td>Nieuwsbrief</td><td>55 à 130 euro per mail</td><td>Een avond, of hij schuift weer op</td><td class="met">Klaar om na te lezen in een paar minuten</td></tr>
+          <tr><td>Klantmail of offerte</td><td>Meestal niet uit te besteden</td><td>Elke keer opnieuw formuleren</td><td class="met">In jouw toon, met jouw aanhef</td></tr>
+          <tr><td>Aanbod en prijzen</td><td>Strategiecall, bij mij 127 euro</td><td>Maanden twijfelen in je eentje</td><td class="met">Sparren wanneer je wil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="voetnoot">Marktprijzen zijn indicatief, op basis van gemiddelde tarieven van freelance copywriters in Belgie. Je eigen tijd is er niet eens in meegerekend.</p>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ik kies voor de AI-collega</a></div>
+  </div>
+</section>
+
+<!-- VOOR WIE -->
+<section class="bg-wit" id="voor-wie">
+  <div class="wrap">
+    <h2>Is dit iets voor jou?</h2>
+    <div class="wie-grid">
+      <div>
+        <h3>Ja, als</h3>
+        <p>je je marketing zelf doet en daar minder tijd in wil steken</p>
+        <p>je Claude al gebruikt of ingesteld hebt met mijn gratis weggever</p>
+        <p>je teksten wil die klinken als jij, niet als een robot</p>
+        <p>je liever één keer goed instelt dan elke keer opnieuw uitlegt</p>
+      </div>
+      <div class="wie-niet">
+        <h3>Nee, als</h3>
+        <p>je een knop zoekt die alles automatisch post zonder dat je nog naleest</p>
+        <p>je live begeleiding of wekelijkse coaching wil</p>
+        <p>je met ChatGPT wil blijven werken, deze cursus is enkel voor Claude</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIJS -->
+<section class="bg-bruin" id="prijs">
+  <div class="wrap smal">
+    <h2>Wat je krijgt, en wat het je anders kost</h2>
+    <div class="stapel">
+      <div><span>4 contentskills: carrousels, captions, reels &amp; stories, ideeën &amp; planning</span><span>vervangt 800 euro of meer per maand</span></div>
+      <div><span>2 websiteskills: salespagina en webpagina's</span><span>vervangt een dag copywriter, 440 euro of meer</span></div>
+      <div><span>3 mailskills: nieuwsbrief, klantmails &amp; offertes, welkomstmails</span><span>vervangt 55 euro of meer per mail</span></div>
+      <div><span>Skill aanbod &amp; prijzen</span><span>vervangt een strategiecall van 127 euro</span></div>
+      <div><span>Uitleg projects en je eigen skill maken</span><span>inbegrepen</span></div>
+      <div class="totaal"><span>Samen</span><span>meer dan 1.400 euro</span></div>
+    </div>
+    <div class="prijsblok">
+      <p class="oud">Normale prijs 39 euro</p>
+      <p class="nieuw">17 euro</p>
+      <p class="tot">Pre-order prijs, geldig tot en met 27 december</p>
+      <a class="btn btn-prijs" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ik bestel mijn AI-collega</a>
+      <p class="onder-knop">Eenmalige betaling. Je krijgt toegang op 28 december.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-gebroken" id="faq">
+  <div class="wrap smal">
+    <h2>Vragen die je misschien hebt</h2>
+    <details>
+      <summary>Wanneer krijg ik toegang?</summary>
+      <p>Je bestelt nu aan de pre-order prijs van 17 euro. Op 28 december krijg je per mail toegang tot de cursus en de 10 skills. Vanaf dan kost de cursus 39 euro.</p>
+    </details>
+    <details>
+      <summary>Moet ik eerst de gratis weggever gedaan hebben?</summary>
+      <p>Het helpt. In de weggever stel je Claude in zodat hij je bedrijf kent, en daar bouwt je AI-collega op verder. Heb je hem nog niet, dan vind je hem <a href="https://impressedpaper.com/stop-met-jezelf-uitleggen-aan-ai/">hier</a>.</p>
+    </details>
+    <details>
+      <summary>Werkt dit ook met ChatGPT?</summary>
+      <p>Nee. Ik werk zelf met Claude en de skills en projects zijn voor Claude gemaakt. Wil je bij ChatGPT blijven, dan is dit niet voor jou.</p>
+    </details>
+    <details>
+      <summary>Heb ik een betaald Claude-abonnement nodig?</summary>
+      <p>Nee, een gratis account volstaat om skills te gebruiken. Je moet wel code-uitvoering aanzetten in je instellingen, en ik toon je waar. Met een betaald abonnement heb je wel meer ruimte om elke dag met Claude te werken.</p>
+    </details>
+    <details>
+      <summary>Ik ben niet technisch. Lukt dit wel?</summary>
+      <p>Ja. Een skill uploaden is een paar klikken, en ik toon elke stap. Je hoeft niets te programmeren. Het meeste werk zit in het aanvullen met jouw eigen bedrijf, en dat ken jij het best.</p>
+    </details>
+    <details>
+      <summary>Wat als ik niet alles afwerk?</summary>
+      <p>Dat gebeurt. Daarom werkt elke skill los van de andere, en heb je er geen 10 nodig om resultaat te zien. Begin met de skill voor wat je nu het meeste tijd kost. Gebruik je alleen die, dan heb je je 17 euro al na je eerste nieuwsbrief of salespagina terug.</p>
+    </details>
+  </div>
+</section>
+
+<!-- SLOT -->
+<section class="bg-wit slot" id="bestel">
+  <div class="wrap smal">
+    <h2>Open Claude en begin meteen aan het werk</h2>
+    <p>Geen uitleg meer vooraf. Een AI-collega die je bedrijf kent, voor je salespagina's, je posts, je mails en je strategie. Voor 17 euro, tot en met 27 december.</p>
+    <div class="cta-rij"><a class="btn" href="https://impressedpaper.com/betaling/?add-to-cart=4447">Ja, ik wil mijn AI-collega voor 17 euro</a></div>
+    <p class="onder-knop">Veilig betalen via de webshop van Impressed. Toegang op 28 december.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

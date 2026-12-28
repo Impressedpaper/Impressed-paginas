@@ -8,6 +8,6 @@ Losse pagina's voor impressedpaper.com, gehost via GitHub Pages en ingeladen in 
 - `cursus/`: salespagina online cursus "Kaarten maken als een pro", early bird (snippet: `cursus/elementor-snippet.html`)
 - `ai-collega/`: salespagina AI-collega, pre-order (snippet: `ai-collega/elementor-snippet.html`)
 - `startersgids/`: landingspagina gratis startersgids "Kaarten maken" (snippet: `startersgids/elementor-snippet.html`)
-- `sollicitatie/`: sollicitatiepagina START.huis, niet in het menu en op noindex (snippet: `sollicitatie/elementor-snippet.html`)
+- `saloua-allali-sollicitatie/`: sollicitatiepagina START.huis, niet in het menu en op noindex (snippet: `saloua-allali-sollicitatie/elementor-snippet.html`)
 
 Plak de snippet in een HTML-blok in Elementor. De pagina laadt in een eigen afgeschermd blok (shadow DOM), zodat de stijl van het thema er niet aan komt.

@@ -75,5 +75,8 @@ const c=R.querySelector('.car'),d=[...R.querySelectorAll('.dots button')];
 const at=()=>Math.round(c.scrollLeft/c.clientWidth),mark=()=>d.forEach((b,j)=>b.classList.toggle('on',j===at()));
 const go=j=>c.scrollTo({left:j*c.clientWidth,behavior:'smooth'});
 d.forEach((b,j)=>b.onclick=()=>go(j));c.onclick=()=>go((at()+1)%d.length);c.onscroll=mark;mark();
+let touched=false;['pointerdown','touchstart','wheel'].forEach(t=>c.addEventListener(t,()=>touched=true,{passive:true}));
+const first=()=>{if(!touched){c.scrollLeft=0;mark()}};
+requestAnimationFrame(first);setTimeout(first,600);addEventListener('load',first);addEventListener('pageshow',()=>{touched=false;first()});
 })();
 </script></body></html>
